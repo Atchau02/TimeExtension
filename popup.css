@@ -1,0 +1,44 @@
+body {
+  margin: 0;
+  padding: 5px 8px;
+  width: auto;
+  height: 50px;
+  background-color: #fff;
+  color: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Arial, sans-serif;
+  border: 2px solid #000;
+}
+
+.container {
+  display: flex;
+  align-items: center;
+  gap: 8px; /* reduce gap between elements */
+}
+
+#timerDisplay {
+  font-size: 18px;
+  font-weight: bold;
+  min-width: 80px; /* fits HH:MM:SS */
+  text-align: center;
+}
+
+button {
+  background: none;
+  border: 2px solid #000;
+  color: #000;
+  border-radius: 6px;
+  width: 80px; /* smaller buttons */
+  height: 36px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+button:hover {
+  background: #000;
+  color: #fff;
+}

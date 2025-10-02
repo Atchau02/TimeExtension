@@ -1,0 +1,16 @@
+# Node.js dependencies
+node_modules/
+
+# Build/dist folders
+dist/
+build/
+
+# macOS system files
+.DS_Store
+
+# IDE/editor files
+.vscode/
+.idea/
+
+# Environment variables
+.env
