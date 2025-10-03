@@ -1,6 +1,7 @@
 let timerId = null;
 let startTime;
-let elapsedBefore = 0;
+
+let elapsed = 0;
 let isTiming = false;
 
 // Start the timer
@@ -9,10 +10,10 @@ function startTimer() {
   startTime = Date.now();
 
   isTiming = true;
-  chrome.storage.local.set({ elapsedBefore, isTiming });
+  chrome.storage.local.set({ elapsed, isTiming });
 
   timerId = setInterval(() => {
-    const totalElapsed = elapsedBefore + (Date.now() - startTime);
+    const totalElapsed = elapsed + (Date.now() - startTime);
     chrome.storage.local.set({ totalElapsed, isTiming });
   }, 200);
 }
@@ -23,9 +24,9 @@ function pauseTimer() {
   clearInterval(timerId);
   timerId = null;
 
-  elapsedBefore += Date.now() - startTime;
+  elapsed += Date.now() - startTime;
   isTiming = false;
-  chrome.storage.local.set({ totalElapsed: elapsedBefore, isTiming });
+  chrome.storage.local.set({ totalElapsed: elapsed, isTiming });
 }
 
 // Reset timer
@@ -33,7 +34,7 @@ function resetTimer() {
   clearInterval(timerId);
   timerId = null;
   startTime = 0;
-  elapsedBefore = 0;
+  elapsed = 0;
   isTiming = false;
   chrome.storage.local.set({ totalElapsed: 0, isTiming });
 }

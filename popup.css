@@ -15,13 +15,13 @@ body {
 .container {
   display: flex;
   align-items: center;
-  gap: 8px; /* reduce gap between elements */
+  gap: 8px;
 }
 
 #timerDisplay {
   font-size: 18px;
   font-weight: bold;
-  min-width: 80px; /* fits HH:MM:SS */
+  min-width: 80px;
   text-align: center;
 }
 
@@ -30,7 +30,7 @@ button {
   border: 2px solid #000;
   color: #000;
   border-radius: 6px;
-  width: 80px; /* smaller buttons */
+  width: 80px;
   height: 36px;
   font-size: 16px;
   font-weight: bold;
